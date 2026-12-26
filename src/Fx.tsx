@@ -6,7 +6,6 @@ const PINK = '#ff8fcf', BLUE = '#8fd8ff';
 export default function Fx({ fireworks = false }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const cv = ref.current!, g = cv.getContext('2d')!, R = Math.random;
     let W = 0, H = 0, raf = 0, f = 0, parts: P[] = [], last = 0;
     const size = () => { const d = Math.min(devicePixelRatio, 2); W = innerWidth; H = innerHeight; cv.width = W*d; cv.height = H*d; g.setTransform(d,0,0,d,0,0); };

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Sparkles, X } from 'lucide-react';
 import Scene from './Scene';
 import Fx from './Fx';
@@ -40,7 +40,7 @@ const Btn = ({ children, onClick, disabled, pulse }: { pulse?: boolean; children
 const Lines = ({ text }: { text: string }) => <>{text.split('\n').map((l, i) => <p key={i} className="mb-3">{l}</p>)}</>;
 
 function Typed({ text, onDone }: { text: string; onDone: () => void }) {
-  const reduce = useReducedMotion();
+  const reduce = false;
   const [n, setN] = useState(reduce ? text.length : 0);
   const end = useRef<HTMLSpanElement>(null);
   const done = n >= text.length;
@@ -148,7 +148,7 @@ export default function App() {
     addEventListener('pointermove', move); return () => removeEventListener('pointermove', move);
   }, []);
 
-  return <MotionConfig reducedMotion="user">
+  return <MotionConfig reducedMotion="never">
     <Scene page={entered ? page : 0} />
     <Fx key={replay} fireworks={entered && page !== 2 && page !== 3} />
     <Butterflies />
