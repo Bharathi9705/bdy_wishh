@@ -8,7 +8,7 @@ import Scrap, { Flowers } from './Scrap';
 import { LETTER, ADVICE, WISH, FINAL } from './letters';
 import { chime, setMood, setSound, unlock, type Mood } from './audio';
 
-const BIRTHDAY = Date.parse('2026-12-27T07:00:00+05:30');
+const BIRTHDAY = Date.parse('2026-12-27T08:00:00+05:30');
 // Local testing only (removed from production builds): ?test=10 unlocks in 10 seconds
 const test = import.meta.env.DEV ? new URLSearchParams(location.search).get('test') : null;
 const TARGET = test ? Date.now() + Number(test) * 1000 : BIRTHDAY;
@@ -60,7 +60,7 @@ function Countdown({ left }: { left: number }) {
   const s = Math.max(0, Math.ceil(left / 1000));
   const units = [['Days', s / 86400], ['Hours', s / 3600 % 24], ['Minutes', s / 60 % 60], ['Seconds', s % 60]] as const;
   return <>
-    <Title text="Hey Srikanth!" className="text-3xl sm:text-5xl" />
+    <Title text="Hii Srikanth!" className="text-3xl sm:text-5xl" />
     <p className="chip text-lg">Something for you...</p>
     <div className="grid w-full max-w-2xl grid-cols-4 gap-2 sm:gap-5" role="timer">
       {units.map(([label, v]) => { const d = String(Math.floor(v)).padStart(2, '0'); return <div key={label} className="card py-5 sm:py-8">
